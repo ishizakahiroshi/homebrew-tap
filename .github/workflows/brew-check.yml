@@ -49,6 +49,9 @@ jobs:
           rm -rf "$tap_dir"
           mkdir -p "$(dirname "$tap_dir")"
           ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          # Homebrew 6 refuses to load a non-official tap until it is trusted
+          # (setup-homebrew runs the same command for tap repositories).
+          brew trust ishizakahiroshi/tap
 
       - name: brew style
         run: brew style ishizakahiroshi/tap
