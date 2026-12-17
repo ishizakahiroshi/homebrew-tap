@@ -1,6 +1,7 @@
-# Homebrew formula for vtype desktop (child plan C9-C3). A template: the release workflow
-# (.github/workflows/native-release.yml) replaces 0.1.0 and 9d7c8d4c519bbaa36b411661fadfd89cb0617433fc3a4c8f32deed151d84849e and attaches the
-# result to the draft release as vtype.rb. Copy that file into the tap; see README.md here.
+# Homebrew formula for vtype desktop. Generated file: the vtype release workflow
+# (.github/workflows/native-release.yml in ishizakahiroshi/vtype) fills the version and
+# SHA-256 into packages/native/packaging/homebrew/vtype.rb there and attaches the result
+# to the release as vtype.rb, which is copied here. Change the template, not this file.
 class Vtype < Formula
   desc "Voice input into any app, with Google Chrome's speech recognition"
   homepage "https://github.com/ishizakahiroshi/vtype"
