@@ -1,0 +1,66 @@
+name: brew-check
+
+# Checks the cask and the formula with Homebrew's own tools, so a wrong URL or
+# SHA-256, or a style or audit problem, shows up here instead of at `brew install`:
+#   brew style - Homebrew's RuboCop rules for casks and formulae
+#   brew audit - Homebrew's audits; --online also checks the URLs and the
+#                upstream repositories
+#   brew fetch - downloads the files and checks them against their SHA-256
+#                (for this runner's architecture, Apple silicon)
+# The weekly run catches problems that appear without a change here, such as a
+# release file that was removed or a new Homebrew rule.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  brew:
+    name: brew style / audit / fetch
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Before the tap is linked: `brew update` also updates every tap, and would
+      # move this checkout to the default branch.
+      - name: Update Homebrew
+        run: brew update
+
+      # Use this checkout as the ishizakahiroshi/tap tap, the same way Homebrew's
+      # own setup-homebrew action does for tap repositories.
+      - name: Link the checkout as the tap
+        id: link
+        run: |
+          tap_dir="$(brew --repository ishizakahiroshi/tap)"
+          rm -rf "$tap_dir"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+
+      - name: brew style
+        run: brew style ishizakahiroshi/tap
+
+      - name: brew audit
+        if: ${{ !cancelled() && steps.link.outcome == 'success' }}
+        run: |
+          brew audit --strict --online --cask ishizakahiroshi/tap/many-ai-cli
+          brew audit --strict --online --formula ishizakahiroshi/tap/vtype
+
+      - name: brew fetch
+        if: ${{ !cancelled() && steps.link.outcome == 'success' }}
+        run: |
+          brew fetch --cask ishizakahiroshi/tap/many-ai-cli
+          brew fetch --formula ishizakahiroshi/tap/vtype
