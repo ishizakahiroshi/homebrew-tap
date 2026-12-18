@@ -1,13 +1,13 @@
 cask "many-ai-cli" do
-  version "0.13.0"
+  version "0.14.0"
 
   on_arm do
-    sha256 "91bcfe724a7860c89b47eccda1616b2da94082fe29c8ac455a4e6250acab5a03"
+    sha256 "e86cf3e898b62967fe3c133b787f90a4ee34c0d25b635684fdf5e7aff2733b2d"
 
     url "https://github.com/ishizakahiroshi/many-ai-cli/releases/download/v#{version}/many-ai-cli-#{version}-macos-apple-silicon.zip"
   end
   on_intel do
-    sha256 "3762568d95be5e594683d5df46dba0b1aa57fc390cda103b3be3321e42af26db"
+    sha256 "867867819d14f2b42514d67e91a01c6eb07cc153fcb6af442fbff08dd468e958"
 
     url "https://github.com/ishizakahiroshi/many-ai-cli/releases/download/v#{version}/many-ai-cli-#{version}-macos-intel.zip"
   end
