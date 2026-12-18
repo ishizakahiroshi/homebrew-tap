@@ -6,7 +6,6 @@ class Vtype < Formula
   desc "Voice input into any app, with Google Chrome's speech recognition"
   homepage "https://github.com/ishizakahiroshi/vtype"
   url "https://github.com/ishizakahiroshi/vtype/releases/download/native-v0.2.0/vtype-0.2.0-macos-universal.tar.gz"
-  version "0.2.0"
   sha256 "1447317e9c7de42f5048c651f3eafa337363518bd9043b7e50c00b5d3cb5a4e0"
   license "MIT"
 
