@@ -58,6 +58,10 @@ jobs:
 
       - name: brew audit
         if: ${{ !cancelled() && steps.link.outcome == 'success' }}
+        # --online asks the GitHub API about the release URLs; without a token the
+        # shared runner address hits the anonymous rate limit. Read-only job token.
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           brew audit --strict --online --cask ishizakahiroshi/tap/many-ai-cli
           brew audit --strict --online --formula ishizakahiroshi/tap/vtype
